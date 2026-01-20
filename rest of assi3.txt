@@ -1,0 +1,92 @@
+Assignment 3    (reference : chatGPT)
+
+Part3: Node Internals :
+
+Q1:
+        The Node.js Event Loop is the core mechanism that allows Node.js to perform non-blocking, asynchronous operations using a single thread.
+
+Even though JavaScript runs on one thread, the event loop lets Node.js handle many tasks at the same time (like reading files, handling HTTP requests, or timers)
+
+------------------------------------------------------------------------------------------->
+
+Q2:
+        libuv is a C library that provides Node.js with its asynchronous, non-blocking capabilities.
+It is the engine behind the Event Loop and handles operations that JavaScript itself cannot do efficiently.
+
+    role: 1-Implementing the Event Loop: Libuv provides the core event loop that allows Node.js to manage asynchronous operations.
+        2-Managing Asynchronous I/O: It handles asynchronous I/O operations like network requests (TCP and UDP sockets) by registering them with the operating system's kernel
+        3-Utilizing a Thread Pool: For operations that are inherently blocking at the operating system level, such as file system access, DNS lookups, and some cryptographic functions
+        4-Ensuring Cross-Platform Compatibility: Libuv abstracts the differences between various operating systems' underlying mechanisms, providing a unified and reliable interface for Node.js developers.
+        ' This makes Node.js applications portable across different platforms.
+
+------------------------------------------------------------------------------------------->
+
+Q3:Node.js handles asynchronous operations using a single-threaded event loop powered by libuv.
+ When an async task (like I/O, timers, or file operations) is started,
+  Node.js offloads it to the system or a worker thread instead of blocking the main thread
+
+
+------------------------------------------------------------------------------------------->
+
+Q:4
+        1-Call Stack
+
+    -Runs your JavaScript line by line.
+
+    -If it’s busy, nothing else can run.
+
+    2-Event Queue
+
+    -Stores finished async tasks waiting to run.
+
+    -Example: setTimeout or file read callbacks.
+
+    3-Event Loop
+
+    -Checks if the call stack is empty.
+
+    -If yes, it takes tasks from the queue and runs them.
+
+    ------------------------------------------------------------------------------------------->
+
+    Q:5
+
+        1. What is the Node.js Thread Pool?
+
+    Node.js is single-threaded for JavaScript, but it uses a thread pool (via libuv) for blocking tasks like:
+
+    File system operations (fs.readFile, fs.writeFile)
+
+    DNS lookups
+
+    Some crypto operations
+
+    By default, the thread pool has 4 threads.
+
+    Tasks in the thread pool run in parallel without blocking the main JavaScript thread.
+
+    2-How to set the thread pool size:
+
+        UV_THREADPOOL_SIZE=8
+
+        Default: 4 threads
+        Max: 128 threads
+
+--------------------------------------------------------------------------------------->
+
+    Q:6
+            1. Blocking Code (Synchronous)
+
+    Runs line by line on the main thread.
+
+    Blocks everything else until it finishes.
+
+ 
+
+    2. Non-Blocking Code (Asynchronous)
+
+    Runs without stopping the main thread.
+
+    Delegates tasks like I/O or timers to libuv/thread pool or OS, while the main thread keeps executing.
+
+    Uses callbacks, Promises, or async/await.

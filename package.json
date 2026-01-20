@@ -1,0 +1,16 @@
+{
+  "name": "assi4",
+  "version": "1.0.0",
+  "description": "",
+  "license": "ISC",
+  "author": "",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "start": "node .",
+    "start:dev": "node --watch ."
+  },
+  "dependencies": {
+    "express": "^5.2.1"
+  }
+}
